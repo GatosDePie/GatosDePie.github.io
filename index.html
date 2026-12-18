@@ -1,183 +1,489 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gatos De Pie - Barranquismo y Escalada Murcia</title>
-    <link rel="stylesheet" href="styles.css" />
+    <title>Gatos De Pie - Club de Barranquismo y Escalada | La Manga del Mar Menor</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              clubBlue: "#4F7286",
+              clubBlueDark: "#45687C",
+              clubBlueHover: "#3B5A6C",
+              clubCream: "#F6F3EC",
+              clubBadgeBg: "#FBF9F2",
+              clubOrange: "#E08E45",
+              clubFooter: "#2F4350",
+              clubText: "#2D3748",
+              clubMuted: "#4A5568",
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        color: #2D3748;
+      }
+      /* Ocultar barra de desplazamiento en el carrusel horizontal */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
   </head>
-  <body>
-    <header>
-      <nav>
-        <div class="logo">🐱 Gatos De Pie</div>
-        <ul class="nav-links">
-          <li><a href="#actividades">Actividades</a></li>
-          <li><a href="#nosotros">Nosotros</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </nav>
-      <div class="hero">
-        <h1>Vive la Aventura en Murcia</h1>
-        <p>
-          Barranquismo y escalada para los que buscan adrenalina y naturaleza
-        </p>
-        <!--
-        <button
-          class="cta-button"
-          onclick="document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})"
-        >
-          ¡Únete al Club!
-        </button>
-        -->
+  <body class="bg-white antialiased selection:bg-clubBlue selection:text-white">
+    <!-- 1. Header / Barra de navegación -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-stone-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-[72px]">
+          <!-- Izquierda: Logo circular pequeño + GATOS DE PIE -->
+          <a href="#" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-full overflow-hidden border border-stone-200 bg-clubBadgeBg shadow-sm flex-shrink-0 flex items-center justify-center">
+              <img
+                src="LogoGdPV2.png"
+                alt="Logo Gatos De Pie"
+                class="club-logo-img w-10 h-10 object-cover rounded-full"
+              />
+            </div>
+            <span class="text-lg sm:text-xl font-extrabold tracking-wide text-clubBlue uppercase">
+              GATOS DE PIE
+            </span>
+          </a>
+
+          <!-- Derecha: Enlaces + Botón píldora Únete al Club -->
+          <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-clubText">
+            <a href="#actividades" class="hover:text-clubBlue transition-colors">Actividades</a>
+            <a href="#nosotros" class="hover:text-clubBlue transition-colors">Nosotros</a>
+            <a href="#contacto" class="hover:text-clubBlue transition-colors">Contacto</a>
+            <a
+              href="#contacto"
+              class="ml-1 px-5 py-2 rounded-full bg-clubBlue hover:bg-clubBlueHover text-white font-semibold transition-colors shadow-sm"
+            >
+              Únete al Club
+            </a>
+          </nav>
+
+          <!-- Botón menú móvil -->
+          <button
+            id="mobile-menu-btn"
+            aria-label="Abrir menú de navegación"
+            class="md:hidden p-2 rounded-lg text-clubText hover:bg-stone-100 transition-colors"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú desplegable móvil -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-200">
+        <div class="px-4 py-4 flex flex-col gap-2 text-sm font-medium text-clubText">
+          <a href="#actividades" class="mobile-link py-2 px-3 rounded-lg hover:bg-clubCream hover:text-clubBlue">Actividades</a>
+          <a href="#destinos" class="mobile-link py-2 px-3 rounded-lg hover:bg-clubCream hover:text-clubBlue">Destinos</a>
+          <a href="#nosotros" class="mobile-link py-2 px-3 rounded-lg hover:bg-clubCream hover:text-clubBlue">Nosotros</a>
+          <a href="#contacto" class="mobile-link py-2 px-3 rounded-lg hover:bg-clubCream hover:text-clubBlue">Contacto</a>
+          <a
+            href="#contacto"
+            class="mobile-link mt-2 text-center py-2.5 rounded-full bg-clubBlue text-white font-semibold hover:bg-clubBlueHover"
+          >
+            Únete al Club
+          </a>
+        </div>
       </div>
     </header>
 
-    <div class="container">
-      <section id="actividades" class="section">
-        <h2 class="section-title">Nuestras Aventuras</h2>
-        <div class="activities">
-          <div class="activity-card">
-            <div class="activity-icon">🏔️</div>
-            <h3>Barranquismo</h3>
-            <p>
-              Descenso de barrancos en la Sierra de Murcia. Saltos, toboganes
-              naturales y rapeles en entornos espectaculares. Desde iniciación
-              hasta niveles avanzados.
-            </p>
-          </div>
-          <div class="activity-card">
-            <div class="activity-icon">🧗</div>
-            <h3>Escalada</h3>
-            <p>
-              Rutas de escalada en roca para todos los niveles. Desde boulder
-              hasta vías equipadas en los mejores sectores de la región.
-            </p>
-          </div>
-          <div class="activity-card">
-            <div class="activity-icon">⛰️</div>
-            <h3>Expediciones</h3>
-            <p>
-              Salidas de fin de semana a otros puntos de España. Descubre nuevos
-              destinos con gente que comparte tu pasión por la montaña.
-            </p>
-          </div>
-        </div>
-      </section>
+    <!-- 2. Hero panorámico -->
+    <section class="relative bg-clubFooter">
+      <div class="relative w-full h-[380px] sm:h-[430px] lg:h-[470px] overflow-hidden">
+        <!-- Imagen de fondo montaña mediterránea -->
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Calblanque3.jpg?utm_source=es.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+          alt="Calblanque"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+          onerror="this.src='https://placehold.co/1600x600/2F4350/FFFFFF?text=Sierra+de+Murcia'"
+        />
+        <!-- Degradado oscuro sutil para contraste perfecto -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/35 to-black/55"></div>
 
-      <div class="features">
-        <h2 class="section-title">Nuestros Destinos</h2>
-        <div class="carousel-container">
-          <div class="carousel-slide active">
-            <img
-              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop"
-              alt="Montañas"
-            />
-            <div class="carousel-caption">
-              <h3>Sierra de Murcia</h3>
-              <p>Paisajes espectaculares en nuestra región</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <img
-              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&h=600&fit=crop"
-              alt="Escalada"
-            />
-            <div class="carousel-caption">
-              <h3>Vías de Escalada</h3>
-              <p>Los mejores sectores de roca de la zona</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <img
-              src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1200&h=600&fit=crop"
-              alt="Barrancos"
-            />
-            <div class="carousel-caption">
-              <h3>Barrancos Increíbles</h3>
-              <p>Adrenalina pura en entornos naturales</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <img
-              src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=1200&h=600&fit=crop"
-              alt="Cumbre"
-            />
-            <div class="carousel-caption">
-              <h3>Alcanza la Cumbre</h3>
-              <p>Vistas que te dejarán sin aliento</p>
-            </div>
-          </div>
-
-          <button class="carousel-nav carousel-prev" onclick="changeSlide(-1)">
-            ❮
-          </button>
-          <button class="carousel-nav carousel-next" onclick="changeSlide(1)">
-            ❯
-          </button>
-
-          <div class="carousel-dots">
-            <button class="carousel-dot active" onclick="goToSlide(0)"></button>
-            <button class="carousel-dot" onclick="goToSlide(1)"></button>
-            <button class="carousel-dot" onclick="goToSlide(2)"></button>
-            <button class="carousel-dot" onclick="goToSlide(3)"></button>
-          </div>
+        <!-- Contenido centrado -->
+        <div class="relative z-10 h-full max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center text-center text-white">
+          <h1 class="text-3xl sm:text-5xl font-extrabold uppercase tracking-tight leading-tight drop-shadow-md">
+            VIVE LA AVENTURA<br />EN MURCIA
+          </h1>
+          <p class="mt-3 sm:mt-4 text-sm sm:text-lg text-stone-100 font-medium drop-shadow">
+            Club de Barranquismo y Escalada • La Manga del Mar Menor
+          </p>
+          <a
+            href="#actividades"
+            class="mt-6 sm:mt-7 px-6 py-2.5 rounded-lg bg-clubBlue hover:bg-clubBlueHover text-white text-sm font-semibold border border-white/20 transition-all shadow-md"
+          >
+            Ver Actividades
+          </a>
         </div>
       </div>
 
-      <section id="nosotros" class="section">
-        <h2 class="section-title">Sobre Nosotros</h2>
-        <p
-          style="
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-            font-size: 1.1rem;
-            line-height: 1.8;
-          "
-        >
-          Somos un club joven y dinámico de barranquismo y escalada con base en
-          Murcia. Nos une la pasión por la montaña, la aventura y el
-          compañerismo. Organizamos salidas regulares, cursos de formación y
-          eventos sociales. No importa si eres principiante o ya tienes
-          experiencia, lo importante es tener ganas de disfrutar y aprender.
-          Cada fin de semana es una nueva aventura.
-        </p>
-      </section>
+      <!-- Insignia / Logo circular superpuesto en esquina inferior derecha -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="absolute right-4 sm:right-8 lg:right-12 -bottom-14 sm:-bottom-16 z-20">
+          <button
+            type="button"
+            
+            class="group block w-28 h-28 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-full shadow-xl border-4 border-white bg-clubBadgeBg overflow-hidden focus:outline-none focus:ring-2 focus:ring-clubBlue"
+          >
+            <img
+              src="LogoGdPV2.png"
+              alt="Emblema Gatos De Pie - La Manga del Mar Menor"
+              class="club-logo-img w-full h-full object-cover rounded-full transition-transform duration-300 group-hover:scale-105"
+            />
+          </button>
+          <!-- Input oculto por si el usuario desea cargar su LogoGdPV2.png en la vista previa -->
+          
+        </div>
+      </div>
+    </section>
 
-      <section id="contacto" class="contact">
-        <h2>Contacta con Nosotros</h2>
-        <p style="font-size: 1.2rem; margin-bottom: 2rem">
-          ¿Listo para la aventura? Escríbenos y te contamos todo
-        </p>
-        <div class="contact-info">
-          <div class="contact-item">
-            <span>📧</span>
-            <strong>Email</strong>
-            <p>info@gatosdepie.com</p>
+    <!-- 3. Sección "Nuestras Aventuras" (#actividades) -->
+    <section id="actividades" class="bg-white pt-20 sm:pt-24 pb-16 sm:pb-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-clubText text-center mb-10 sm:mb-12">
+          Nuestras Aventuras
+        </h2>
+
+        <!-- 3 tarjetas horizontales compactas en una sola fila -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Tarjeta 1: Barranquismo -->
+          <div class="flex items-center gap-4 bg-white rounded-xl border border-stone-200/90 shadow-sm hover:shadow-md hover:border-clubBlue/40 transition-all p-2.5 pr-5">
+            <img
+              src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=320&q=80"
+              alt="Barranquismo en Murcia"
+              class="w-24 h-16 sm:w-28 sm:h-20 rounded-lg object-cover flex-shrink-0"
+              onerror="this.src='https://placehold.co/200x140/4F7286/FFFFFF?text=Barranquismo'"
+            />
+            <div class="flex items-center gap-2.5">
+              <svg class="w-5 h-5 text-clubBlue flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 18l5.5-9 4 6 3-4.5L21 18H3z" />
+              </svg>
+              <span class="text-base font-bold text-clubText">Barranquismo</span>
+            </div>
           </div>
-          <div class="contact-item">
-            <span>📱</span>
-            <strong>WhatsApp</strong>
-            <p>+34 600 123 456</p>
+
+          <!-- Tarjeta 2: Escalada -->
+          <div class="flex items-center gap-4 bg-white rounded-xl border border-stone-200/90 shadow-sm hover:shadow-md hover:border-clubBlue/40 transition-all p-2.5 pr-5">
+            <img
+              src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=320&q=80"
+              alt="Escalada en roca"
+              class="w-24 h-16 sm:w-28 sm:h-20 rounded-lg object-cover flex-shrink-0"
+              onerror="this.src='https://placehold.co/200x140/E08E45/FFFFFF?text=Escalada'"
+            />
+            <div class="flex items-center gap-2.5">
+              <svg class="w-5 h-5 text-clubBlue flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span class="text-base font-bold text-clubText">Escalada</span>
+            </div>
           </div>
-          <div class="contact-item">
-            <span>📍</span>
-            <strong>Ubicación</strong>
-            <p>Murcia, España</p>
+
+          <!-- Tarjeta 3: Expediciones -->
+          <div class="flex items-center gap-4 bg-white rounded-xl border border-stone-200/90 shadow-sm hover:shadow-md hover:border-clubBlue/40 transition-all p-2.5 pr-5">
+            <img
+              src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=320&q=80"
+              alt="Expediciones de montaña"
+              class="w-24 h-16 sm:w-28 sm:h-20 rounded-lg object-cover flex-shrink-0"
+              onerror="this.src='https://placehold.co/200x140/4F7286/FFFFFF?text=Expediciones'"
+            />
+            <div class="flex items-center gap-2.5">
+              <svg class="w-5 h-5 text-clubBlue flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 19l5-10 4 6 3-4 4 8H5z" />
+              </svg>
+              <span class="text-base font-bold text-clubText">Expediciones</span>
+            </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <footer>
-      <p>
-        &copy; 2025 Gatos De Pie - Club de Barranquismo y Escalada de Murcia
-      </p>
-      <p style="margin-top: 0.5rem; opacity: 0.8">
-        Vive la aventura, respeta la naturaleza 🐱⛰️
-      </p>
+    <!-- 4. Sección "Destinos en la Región de Murcia" (#destinos) -->
+    <section id="destinos" class="bg-clubCream py-16 sm:py-20 border-y border-stone-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-clubText text-center mb-10 sm:mb-12">
+          Destinos en la Región de Murcia
+        </h2>
+
+        <div class="relative">
+          <!-- Flecha izquierda -->
+          <button
+            id="dest-prev"
+            aria-label="Anterior destino"
+            class="absolute -left-2 sm:-left-5 top-[40%] -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white text-clubText border border-stone-200 shadow-md hover:bg-stone-50 flex items-center justify-center transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <!-- Carrusel de 4 tarjetas visibles en escritorio -->
+          <div
+            id="dest-track"
+            class="flex gap-5 overflow-x-auto scroll-smooth no-scrollbar snap-x snap-mandatory py-2 px-1"
+          >
+            <!-- Destino 1: Barranco del Cigarrón -->
+            <article class="snap-start flex-none w-[82%] sm:w-[46%] lg:w-[calc(25%-15px)] group">
+              <div class="rounded-xl overflow-hidden shadow-sm border border-stone-200/80 bg-white">
+                <img
+                  src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=700&q=80"
+                  alt="Barranco del Cigarrón en Murcia"
+                  class="rounded-xl aspect-[4/3] object-cover w-full group-hover:scale-105 transition-transform duration-300"
+                  onerror="this.src='https://placehold.co/400x300/4F7286/FFFFFF?text=Barranco+del+Cigarron'"
+                />
+              </div>
+              <div class="pt-3 px-1">
+                <h3 class="text-sm sm:text-base font-bold text-clubText leading-snug">
+                  Barranco del Cigarrón
+                </h3>
+                <p class="text-xs sm:text-sm text-clubMuted mt-0.5">(Murcia)</p>
+              </div>
+            </article>
+
+            <!-- Destino 2: Cueva del Gigante del Portús -->
+            <article class="snap-start flex-none w-[82%] sm:w-[46%] lg:w-[calc(25%-15px)] group">
+              <div class="rounded-xl overflow-hidden shadow-sm border border-stone-200/80 bg-white">
+                <img
+                  src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80"
+                  alt="Cueva del Gigante del Portús en Cartagena"
+                  class="rounded-xl aspect-[4/3] object-cover w-full group-hover:scale-105 transition-transform duration-300"
+                  onerror="this.src='https://placehold.co/400x300/4F7286/FFFFFF?text=Cueva+del+Gigante'"
+                />
+              </div>
+              <div class="pt-3 px-1">
+                <h3 class="text-sm sm:text-base font-bold text-clubText leading-snug">
+                  Cueva del Gigante del Portús
+                </h3>
+                <p class="text-xs sm:text-sm text-clubMuted mt-0.5">(Cartagena)</p>
+              </div>
+            </article>
+
+            <!-- Destino 3: Vía Ferrata de la Porpuz -->
+            <article class="snap-start flex-none w-[82%] sm:w-[46%] lg:w-[calc(25%-15px)] group">
+              <div class="rounded-xl overflow-hidden shadow-sm border border-stone-200/80 bg-white">
+                <img
+                  src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=700&q=80"
+                  alt="Vía Ferrata de la Porpuz en Cartagena"
+                  class="rounded-xl aspect-[4/3] object-cover w-full group-hover:scale-105 transition-transform duration-300"
+                  onerror="this.src='https://placehold.co/400x300/E08E45/FFFFFF?text=Ferrata+de+la+Porpuz'"
+                />
+              </div>
+              <div class="pt-3 px-1">
+                <h3 class="text-sm sm:text-base font-bold text-clubText leading-snug">
+                  Vía Ferrata de la Porpuz
+                </h3>
+                <p class="text-xs sm:text-sm text-clubMuted mt-0.5">(Cartagena)</p>
+              </div>
+            </article>
+
+            <!-- Destino 4: Refugio de Peñas Blancas -->
+            <article class="snap-start flex-none w-[82%] sm:w-[46%] lg:w-[calc(25%-15px)] group">
+              <div class="rounded-xl overflow-hidden shadow-sm border border-stone-200/80 bg-white">
+                <img
+                  src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=700&q=80"
+                  alt="Refugio de Peñas Blancas en Cartagena"
+                  class="rounded-xl aspect-[4/3] object-cover w-full group-hover:scale-105 transition-transform duration-300"
+                  onerror="this.src='https://placehold.co/400x300/4F7286/FFFFFF?text=Penas+Blancas'"
+                />
+              </div>
+              <div class="pt-3 px-1">
+                <h3 class="text-sm sm:text-base font-bold text-clubText leading-snug">
+                  Refugio de Peñas Blancas
+                </h3>
+                <p class="text-xs sm:text-sm text-clubMuted mt-0.5">(Cartagena)</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Flecha derecha -->
+          <button
+            id="dest-next"
+            aria-label="Siguiente destino"
+            class="absolute -right-2 sm:-right-5 top-[40%] -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white text-clubText border border-stone-200 shadow-md hover:bg-stone-50 flex items-center justify-center transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sección "Sobre Nosotros" (#nosotros) -->
+    <section id="nosotros" class="bg-white py-14 sm:py-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-clubBlue">
+          Sobre Nosotros
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-clubText mt-2 mb-4">
+          Pasión por la roca y la montaña desde La Manga
+        </h2>
+        <p class="text-clubMuted text-sm sm:text-base leading-relaxed">
+          Somos un club cercano de barranquismo, escalada y montaña con base en La Manga del Mar Menor y Cartagena. Organizamos salidas regulares para todos los niveles, priorizando la seguridad, el aprendizaje y el buen ambiente en los paisajes más auténticos de la Región de Murcia.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Sección "Contacto" (#contacto) -->
+    <section id="contacto" class="bg-clubCream py-14 sm:py-16 border-t border-stone-200/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold text-clubText mb-2">Contacto</h2>
+        <p class="text-clubMuted text-sm sm:text-base mb-8">
+          ¿Quieres unirte a la próxima salida? Escríbenos y te informamos sin compromiso.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a
+            href="mailto:info@gatosdepie.com"
+            class="p-5 rounded-xl bg-white border border-stone-200/80 shadow-sm hover:border-clubBlue/50 hover:shadow transition-all flex flex-col items-center gap-1.5"
+          >
+            <svg class="w-5 h-5 text-clubBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span class="text-xs font-bold uppercase tracking-wider text-clubBlue">Email</span>
+            <span class="text-sm text-clubText font-medium">info@gatosdepie.com</span>
+          </a>
+
+          <a
+            href="https://wa.me/34600123456"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-5 rounded-xl bg-white border border-stone-200/80 shadow-sm hover:border-clubBlue/50 hover:shadow transition-all flex flex-col items-center gap-1.5"
+          >
+            <svg class="w-5 h-5 text-clubBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span class="text-xs font-bold uppercase tracking-wider text-clubBlue">WhatsApp</span>
+            <span class="text-sm text-clubText font-medium">+34 600 123 456</span>
+          </a>
+
+          <div class="p-5 rounded-xl bg-white border border-stone-200/80 shadow-sm flex flex-col items-center gap-1.5">
+            <svg class="w-5 h-5 text-clubBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="text-xs font-bold uppercase tracking-wider text-clubBlue">Ubicación</span>
+            <span class="text-sm text-clubText font-medium">La Manga del Mar Menor, Murcia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="bg-clubFooter text-stone-200 py-7">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-xs sm:text-sm">
+          &copy; 2026 Gatos De Pie - Club de Barranquismo y Escalada • La Manga del Mar Menor
+        </p>
+      </div>
     </footer>
 
-    <script src="myscripts.js"></script>
+    <!-- JavaScript interactivo -->
+    <script>
+      // Respaldo SVG del emblema Gatos De Pie si LogoGdPV2.png no está disponible en la vista previa
+      const LOGO_FALLBACK_SVG =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="96" fill="#FBF9F2" stroke="#4F7286" stroke-width="6"/>
+            <circle cx="100" cy="100" r="84" fill="none" stroke="#4F7286" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="100" cy="100" r="56" fill="#4F7286" opacity="0.12"/>
+            <circle cx="76" cy="82" r="14" fill="#E08E45"/>
+            <path d="M52 128 L82 86 L104 114 L120 96 L148 128 Z" fill="#4F7286"/>
+            <path d="M82 86 L92 100 L82 104 L74 98 Z" fill="#FBF9F2"/>
+            <text x="100" y="34" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="14" fill="#4F7286">GATOS DE PIE</text>
+            <text x="100" y="175" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="9.5" fill="#4F7286">LA MANGA DEL MAR MENOR</text>
+          </svg>
+        `);
+
+      // Aplicar fallback automático a todas las imágenes del logo si falla la carga local
+      document.querySelectorAll(".club-logo-img").forEach((img) => {
+        img.addEventListener("error", function handleLogoError() {
+          this.removeEventListener("error", handleLogoError);
+          this.src = LOGO_FALLBACK_SVG;
+        });
+      });
+
+      // Permitir al usuario previsualizar su archivo LogoGdPV2.png haciendo clic en la insignia del hero
+      const logoFileInput = document.getElementById("logo-file-input");
+      if (logoFileInput) {
+        logoFileInput.addEventListener("change", (event) => {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            document.querySelectorAll(".club-logo-img").forEach((img) => {
+              img.src = e.target.result;
+            });
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Menú móvil
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+        });
+      });
+
+      // Control del carrusel de destinos
+      const destTrack = document.getElementById("dest-track");
+      const destPrev = document.getElementById("dest-prev");
+      const destNext = document.getElementById("dest-next");
+
+      function getScrollStep() {
+        const card = destTrack.querySelector("article");
+        return card ? card.offsetWidth + 20 : 280;
+      }
+
+      destNext.addEventListener("click", () => {
+        const maxScroll = destTrack.scrollWidth - destTrack.clientWidth;
+        if (destTrack.scrollLeft >= maxScroll - 5) {
+          destTrack.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          destTrack.scrollBy({ left: getScrollStep(), behavior: "smooth" });
+        }
+      });
+
+      destPrev.addEventListener("click", () => {
+        if (destTrack.scrollLeft <= 5) {
+          destTrack.scrollTo({ left: destTrack.scrollWidth, behavior: "smooth" });
+        } else {
+          destTrack.scrollBy({ left: -getScrollStep(), behavior: "smooth" });
+        }
+      });
+    </script>
   </body>
 </html>
